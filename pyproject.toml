@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subnav"
+version = "0.1.0"
+description = "Sonar mapping, drift correction and predictive control for a simulated submarine"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.20", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+predictor = ["torch"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["subnav"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
