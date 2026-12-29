@@ -1,0 +1,7 @@
+worlds,noise,success,ci_low,ci_high,crash
+fresh,none,0.96,0.93,0.985,0.02
+fresh,low,0.94,0.905,0.97,0.05
+fresh,high,0.905,0.86,0.945,0.09
+phase10 test,none,0.945,0.91,0.975,0.035
+phase10 test,low,0.94,0.905,0.97,0.055
+phase10 test,high,0.865,0.815,0.91,0.125

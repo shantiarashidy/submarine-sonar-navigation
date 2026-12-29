@@ -14,6 +14,52 @@ python scripts/plot_routes.py
 pip install pytest && pytest              # tests
 ```
 
+## Pretrained models
+
+| File | Content |
+|---|---|
+| `weights/predictor.pt` | pretrained obstacle predictor (132,393 parameters) |
+| `weights/P9_oracle_finetuned.npy` | fine-tuned driver used in the Phase 10 setup |
+| `weights/p9/P9_oracle_s*.npy` | Phase 9 driver weights, needed for retraining |
+
+## Retraining the model
+
+```bash
+pip install -r requirements-train.txt
+python training/train.py --quick --out results_quick   # check that it runs; results are meaningless
+python training/train.py                               # full training, then the test
+```
+
+Needs the Phase 9 weights in `weights/p9/` (or pass `--p9-dir`). The script
+
+1. picks the best Phase 9 driver on validation worlds (seeds 50000+),
+2. fine-tunes a copy of it (CMA-ES, 150 generations),
+3. trains the predictor with the driver frozen (10 iterations; data from seeds 1000000+),
+4. tests on 200 unseen worlds (seeds 300000+).
+
+Outputs go to `results_10/`: `predictor.pt`, `P9_oracle_finetuned.npy`, `results.csv`.
+To use a new predictor, copy it to `weights/predictor.pt`.
+Results may differ slightly between machines.
+
+## Testing the model
+
+**With the original evolved driver** (the setup it was trained in; also needs the Phase 9 weights in `weights/p9/`):
+
+```bash
+mkdir -p results_10
+cp weights/predictor.pt weights/P9_oracle_finetuned.npy results_10/
+python training/train.py --test-only
+```
+
+**With the new predictive controller**, with and without the predictor on the same worlds:
+
+```bash
+python scripts/evaluate.py --weights weights/predictor.pt
+```
+
+This prints success rates with 95% intervals and the paired difference, and writes `results/results.csv`.
+Add `--worlds 8` for a quick check.
+
 ## Results
 
 Success rate on 200 worlds per cell, chart + sonar, 95% bootstrap interval:
@@ -36,7 +82,13 @@ earlier evolved driver, which may be why; this has not been tested.
   so prefer the fresh-world column.
 * The controller is hand-designed; it replaces the evolved driver of earlier phases.
 * Sensor noise is seeded per batch, so keep the batch size of 32 to reproduce the numbers.
-* Predictor training code is not part of this repository.
+
+## Saved results
+
+* `docs/phase10/`: results table and figures for the evolved driver.
+* `docs/phase11/`: results table and route plot for the predictive controller (without predictor).
+
+![Routes with the predictive controller](docs/phase11/routes.png)
 
 ## Layout
 
@@ -51,3 +103,4 @@ earlier evolved driver, which may be why; this has not been tested.
 | `subnav/controller.py` | predictive controller |
 | `subnav/simulator.py` | closed loop |
 | `subnav/predictor.py` | optional network (PyTorch) |
+| `training/train.py` | original Phase 10 training and test |

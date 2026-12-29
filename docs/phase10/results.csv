@@ -1,0 +1,31 @@
+noise,driver,cue,success,crash,hidden_recall,hidden_precision
+none,original,true map (reference),0.83,0.17,,
+none,original,prior map only,0.145,0.855,,
+none,original,prior + sonar,0.755,0.245,,
+none,original,net,0.83,0.17,0.6314233754526826,0.8552201936454754
+none,original,net_no_memory,0.815,0.185,0.634759797030712,0.8422924901185771
+none,finetuned,true map (reference),0.845,0.155,,
+none,finetuned,prior map only,0.15,0.85,,
+none,finetuned,prior + sonar,0.745,0.255,,
+none,finetuned,net,0.8,0.2,0.6324724438980684,0.8532526581353348
+none,finetuned,net_no_memory,0.81,0.19,0.6351855019724326,0.8437226724689972
+low,original,true map (reference),0.78,0.22,,
+low,original,prior map only,0.145,0.855,,
+low,original,prior + sonar,0.74,0.26,,
+low,original,net,0.765,0.235,0.45893507594105093,0.8319778996180355
+low,original,net_no_memory,0.76,0.24,0.45595478718185206,0.8313296981666738
+low,finetuned,true map (reference),0.765,0.235,,
+low,finetuned,prior map only,0.16,0.84,,
+low,finetuned,prior + sonar,0.685,0.315,,
+low,finetuned,net,0.74,0.26,0.4598895411771213,0.8289008039077465
+low,finetuned,net_no_memory,0.755,0.245,0.456007123272626,0.8304687611618304
+high,original,true map (reference),0.56,0.44,,
+high,original,prior map only,0.105,0.895,,
+high,original,prior + sonar,0.485,0.515,,
+high,original,net,0.59,0.41,0.3530006880627905,0.7429382573307615
+high,original,net_no_memory,0.585,0.415,0.3140665268830962,0.7746192239574947
+high,finetuned,true map (reference),0.515,0.485,,
+high,finetuned,prior map only,0.13,0.87,,
+high,finetuned,prior + sonar,0.53,0.47,,
+high,finetuned,net,0.555,0.445,0.34618585824628373,0.7468882337802111
+high,finetuned,net_no_memory,0.57,0.43,0.31144546970067,0.7770315914961256
